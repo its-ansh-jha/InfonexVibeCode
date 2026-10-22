@@ -1,0 +1,5 @@
+# E2B template config — build with `e2b template build` from this directory.
+# After the first build, the CLI appends the generated template_id below;
+# copy it into shared/.env as E2B_TEMPLATE_ID on prod.
+dockerfile = "Dockerfile"
+template_name = "infonex-appbuilder"

@@ -1,0 +1,654 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 0 0% 100%;
+
+  --foreground: 220 13% 9%;
+
+  --border: 220 13% 90%;
+
+  --card: 220 13% 97%;
+
+  --card-foreground: 220 13% 9%;
+
+  --card-border: 220 13% 93%;
+
+  --sidebar: 220 13% 95%;
+
+  --sidebar-foreground: 220 13% 9%;
+
+  --sidebar-border: 220 13% 88%;
+
+  --sidebar-primary: 263 92% 56%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 220 10% 92%;
+
+  --sidebar-accent-foreground: 220 13% 9%;
+
+  --sidebar-ring: 263 92% 56%;
+
+  --popover: 220 13% 94%;
+
+  --popover-foreground: 220 13% 9%;
+
+  --popover-border: 220 13% 88%;
+
+  --primary: 263 92% 56%;
+
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 10% 90%;
+
+  --secondary-foreground: 220 13% 9%;
+
+  --muted: 220 10% 92%;
+
+  --muted-foreground: 220 13% 40%;
+
+  --accent: 220 8% 94%;
+
+  --accent-foreground: 220 13% 9%;
+
+  --destructive: 0 84% 60%;
+
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 220 13% 75%;
+  --ring: 263 92% 56%;
+  --chart-1: 263 92% 56%;
+  --chart-2: 142 76% 36%;
+  --chart-3: 199 89% 48%;
+  --chart-4: 280 75% 55%;
+  --chart-5: 340 82% 52%;
+
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: JetBrains Mono, monospace;
+  --radius: .5rem; /* 8px */
+  --shadow-2xs: 0px 1px 2px 0px hsl(220 13% 9% / 0.05);
+  --shadow-xs: 0px 1px 3px 0px hsl(220 13% 9% / 0.08);
+  --shadow-sm: 0px 2px 4px -1px hsl(220 13% 9% / 0.06), 0px 1px 2px -1px hsl(220 13% 9% / 0.04);
+  --shadow: 0px 4px 6px -2px hsl(220 13% 9% / 0.08), 0px 2px 4px -1px hsl(220 13% 9% / 0.05);
+  --shadow-md: 0px 6px 12px -4px hsl(220 13% 9% / 0.10), 0px 4px 8px -2px hsl(220 13% 9% / 0.06);
+  --shadow-lg: 0px 12px 24px -6px hsl(220 13% 9% / 0.12), 0px 8px 16px -4px hsl(220 13% 9% / 0.08);
+  --shadow-xl: 0px 20px 40px -8px hsl(220 13% 9% / 0.15), 0px 12px 24px -6px hsl(220 13% 9% / 0.10);
+  --shadow-2xl: 0px 32px 64px -12px hsl(220 13% 9% / 0.18);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255,255,255, .035);
+  --elevate-2: rgba(255,255,255, .07);
+
+  /* Premium near-black with a faint violet tint */
+  --background: 255 14% 5%;
+
+  --foreground: 250 12% 96%;
+
+  --border: 253 10% 15%;
+
+  --card: 254 12% 7%;
+
+  --card-foreground: 250 12% 96%;
+
+  --card-border: 253 10% 15%;
+
+  --sidebar: 256 16% 4%;
+
+  --sidebar-foreground: 250 12% 92%;
+
+  --sidebar-border: 253 10% 13%;
+
+  --sidebar-primary: 259 100% 68%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 254 12% 12%;
+
+  --sidebar-accent-foreground: 0 0% 100%;
+
+  --sidebar-ring: 259 100% 68%;
+
+  --popover: 254 12% 9%;
+
+  --popover-foreground: 250 12% 96%;
+
+  --popover-border: 253 10% 17%;
+
+  --primary: 259 100% 68%;
+
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 254 12% 12%;
+
+  --secondary-foreground: 250 12% 96%;
+
+  --muted: 254 12% 12%;
+
+  --muted-foreground: 250 10% 64%;
+
+  --accent: 254 12% 14%;
+
+  --accent-foreground: 250 12% 96%;
+
+  --destructive: 0 84% 62%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 253 10% 19%;
+  --ring: 259 100% 68%;
+  --chart-1: 259 100% 68%;
+  --chart-2: 142 76% 50%;
+  --chart-3: 199 89% 60%;
+  --chart-4: 280 75% 65%;
+  --chart-5: 340 82% 60%;
+
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.30);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.40);
+  --shadow-sm: 0px 2px 4px -1px hsl(0 0% 0% / 0.35), 0px 1px 2px -1px hsl(0 0% 0% / 0.25);
+  --shadow: 0px 4px 8px -2px hsl(0 0% 0% / 0.40), 0px 2px 4px -1px hsl(0 0% 0% / 0.30);
+  --shadow-md: 0px 8px 16px -4px hsl(0 0% 0% / 0.45), 0px 4px 8px -2px hsl(0 0% 0% / 0.35);
+  --shadow-lg: 0px 16px 32px -8px hsl(0 0% 0% / 0.55), 0px 8px 16px -4px hsl(0 0% 0% / 0.40);
+  --shadow-xl: 0px 24px 48px -12px hsl(0 0% 0% / 0.65), 0px 12px 24px -6px hsl(0 0% 0% / 0.45);
+  --shadow-2xl: 0px 40px 80px -16px hsl(0 0% 0% / 0.75);
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Premium scrollbar for dark theme */
+  .dark ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(220 8% 16%);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 8% 22%);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+  .dark * {
+    scrollbar-color: hsl(220 8% 16%) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+  .dark ::selection {
+    background: hsl(var(--primary) / 0.4);
+    color: hsl(0 0% 100%);
+  }
+
+  /* Subtle scrollbar for light theme */
+  :root:not(.dark) ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :root:not(.dark) ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :root:not(.dark) ::-webkit-scrollbar-thumb {
+    background: hsl(220 10% 78%);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  :root:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 10% 68%);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+}
+
+@layer utilities {
+  /* Premium glass surface — used for the top chrome and floating panels */
+  .surface-glass {
+    background: linear-gradient(180deg,
+      hsl(var(--background) / 0.85) 0%,
+      hsl(var(--background) / 0.70) 100%);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  /* Elevated card with subtle inner highlight (Replit-esque) */
+  .surface-elevated {
+    background: linear-gradient(180deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--background)) 100%);
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.5),
+      0 1px 2px 0 hsl(0 0% 0% / 0.08);
+  }
+  .dark .surface-elevated {
+    background: linear-gradient(180deg,
+      hsl(220 8% 9%) 0%,
+      hsl(220 8% 7%) 100%);
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.04),
+      0 1px 2px 0 hsl(0 0% 0% / 0.4);
+  }
+
+  /* Hairline border used for dividers */
+  .hairline {
+    border-color: hsl(var(--border));
+  }
+
+  /* Gradient accent border for premium buttons/inputs */
+  .ring-premium {
+    box-shadow:
+      0 0 0 1px hsl(var(--border)),
+      0 1px 2px 0 hsl(0 0% 0% / 0.3);
+  }
+  .ring-premium:focus-within {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.6),
+      0 0 0 4px hsl(var(--primary) / 0.15);
+  }
+
+  /* Subtle animated gradient for hero surfaces — tuned to the violet brand */
+  .bg-hero-glow {
+    background-image:
+      radial-gradient(ellipse 60% 40% at 20% 0%, hsl(var(--primary) / 0.12), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 100% 100%, hsl(292 84% 61% / 0.08), transparent 60%);
+  }
+
+  /* Brand gradient text — pair with .animate-gradient-pan for a slow shimmer */
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg,
+      hsl(var(--primary)) 0%,
+      hsl(292 84% 66%) 30%,
+      hsl(217 91% 65%) 60%,
+      hsl(var(--primary)) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Staggered entrance delays for .animate-fade-up sequences */
+  .anim-delay-75 { animation-delay: 75ms; }
+  .anim-delay-150 { animation-delay: 150ms; }
+  .anim-delay-300 { animation-delay: 300ms; }
+  .anim-delay-450 { animation-delay: 450ms; }
+  .anim-delay-600 { animation-delay: 600ms; }
+
+  /* Lift-on-hover for cards — transform only, no layout shift */
+  .card-lift {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 250ms ease, box-shadow 250ms ease;
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Respect reduced-motion: settle every decorative animation instantly */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-float,
+    .animate-glow-pulse,
+    .animate-gradient-pan,
+    .shimmer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .card-lift,
+    .card-lift:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  /* Animated shimmer for skeletons and busy states */
+  @keyframes premium-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg,
+      hsl(var(--muted) / 0.3) 25%,
+      hsl(var(--muted) / 0.55) 50%,
+      hsl(var(--muted) / 0.3) 75%);
+    background-size: 200% 100%;
+    animation: premium-shimmer 2.2s ease-in-out infinite;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Hide scrollbar for tabs on mobile while keeping scroll functionality */
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+  .overflow-x-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* Force word wrapping for long content */
+  .word-break-break-word {
+    word-break: break-word;
+  }
+
+  .overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .web-source-tray {
+    width: min(100%, calc(100vw - 5.5rem));
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    contain: inline-size;
+  }
+
+  .web-source-strip {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    gap: 0.5rem;
+    padding-right: 0.25rem;
+  }
+
+  .web-source-card {
+    width: min(260px, 70vw);
+    max-width: min(260px, 70vw);
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .file-row-scroll {
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 767px) {
+    body.mobile-keyboard-open footer,
+    body.mobile-keyboard-open nav.fixed.bottom-0 {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .web-source-card {
+      width: 320px;
+      max-width: 320px;
+    }
+  }
+
+  /* Prevent horizontal overflow on mobile */
+  @media (max-width: 768px) {
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    code {
+      word-break: break-word;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: clamp(10px, 2.5vw, 13px);
+    }
+
+    /* Ensure chat messages don't overflow */
+    p, span, div, h1, h2, h3, h4, h5, h6, li, td, th, a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Long unbroken tokens (URLs, hashes) get broken */
+    a, .break-mobile {
+      word-break: break-all;
+    }
+
+    /* Tables scroll instead of overflowing */
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    img, video, canvas, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Constrain xterm terminal to viewport width */
+    .xterm {
+      max-width: 100vw !important;
+      width: 100% !important;
+    }
+
+    .xterm .xterm-viewport {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+    }
+
+    .xterm .xterm-screen {
+      max-width: 100% !important;
+    }
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
